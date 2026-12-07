@@ -1,9 +1,16 @@
+"""
+Map Global Fire Data
+Janae Mireles
+Program that reads the world_fires_1_day.csv file and plots the fire data on an interactive world map using plotly.
+December 6th, 2026
+"""
+
 import plotly.express as ex
 import csv
 
 lons = []
 lats = []
-brigthtness = []
+brightness = []
 dates = []
 
 with open("world_fires_1_day.csv", "r", newline="", encoding="utf-8-sig") as file:
@@ -23,13 +30,13 @@ with open("world_fires_1_day.csv", "r", newline="", encoding="utf-8-sig") as fil
         else:
             lons.append(lon)
             lats.append(lat)
-            brigthtness.append(bright)
+            brightness.append(bright)
             dates.append(date)
 
 fig = ex.scatter_geo(
     lon=lons,
     lat=lats,
-    color=brigthtness,
+    color=brightness,
     hover_name=dates,
     color_continuous_scale="YlOrRd",
     labels={"color": "Brightness", "hover_name": "Acquisition Date"},
