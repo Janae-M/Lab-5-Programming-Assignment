@@ -25,3 +25,13 @@ with open("world_fires_1_day.csv", "r", newline="", encoding="utf-8-sig") as fil
             lats.append(lat)
             brigthtness.append(bright)
             dates.append(date)
+
+fig = ex.scatter_geo(
+    lon=lons,
+    lat=lats,
+    color=brigthtness,
+    hover_name=dates,
+    color_continuous_scale="YlOrRd",
+    labels={"color": "Brightness", "hover_name": "Acquisition Date"},
+    title="Global Fires"
+)
