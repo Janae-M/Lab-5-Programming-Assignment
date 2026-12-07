@@ -35,3 +35,5 @@ fig = ex.scatter_geo(
     labels={"color": "Brightness", "hover_name": "Acquisition Date"},
     title="Global Fires"
 )
+
+fig.write_html("global_fires.html")
